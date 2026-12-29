@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PrepPath is a practical placement preparation planner for engineering students." />
+    <title>PrepPath — Your next step, figured out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="PrepPath home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23 14 9l4 9 3-5 4 10" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 26h22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span>
+          <span>prep<span class="brand-accent">path</span></span>
+        </a>
+
+        <div class="student-card">
+          <div class="student-avatar">AS</div>
+          <div class="student-copy"><strong>Alex Student</strong><span>ISE · Final year</span></div>
+          <span class="student-menu" aria-hidden="true">⌄</span>
+        </div>
+
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-page="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
+          <button class="nav-link" type="button" data-page="roadmap"><span class="nav-icon">⌘</span> Skill roadmap</button>
+          <button class="nav-link" type="button" data-page="tasks"><span class="nav-icon">☷</span> Study planner <span class="nav-badge" id="nav-task-count">0</span></button>
+        </nav>
+
+        <div class="nav-label tracks-label">PREPARATION TRACKS</div>
+        <nav class="track-nav" aria-label="Preparation tracks">
+          <button class="track-link" type="button" data-track="DSA"><span class="track-dot dot-violet"></span> Data structures</button>
+          <button class="track-link" type="button" data-track="Core CS"><span class="track-dot dot-blue"></span> Core CS</button>
+          <button class="track-link" type="button" data-track="Aptitude"><span class="track-dot dot-amber"></span> Aptitude</button>
+          <button class="track-link" type="button" data-track="Interview"><span class="track-dot dot-green"></span> Interview prep</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <div class="streak-top"><span class="streak-flame">✦</span><strong>Build your rhythm</strong></div>
+            <p>A little progress today adds up to a lot.</p>
+            <div class="streak-days" id="streak-days" aria-label="Weekly activity"></div>
+          </div>
+          <div class="sidebar-foot"><span>MADE FOR YOUR NEXT CHAPTER</span><span class="foot-spark">✳</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>PrepPath</span><span class="crumb-slash">/</span><strong id="breadcrumb">Dashboard</strong></div>
+          <div class="top-actions">
+            <span class="today-date" id="today-date"></span>
+            <button class="top-icon" type="button" aria-label="Help and tips">?</button>
+            <button class="primary-button top-add" type="button" data-open-task><span>＋</span> Add task</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="greeting">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PLACEMENT SEASON, MADE SIMPLE</div>
+              <h1 id="page-title">You’ve got this, Alex <span class="sparkle" aria-hidden="true">✳</span></h1>
+              <p id="page-description">Small, steady steps are how big things happen. Here’s your plan for today.</p>
+            </div>
+            <div class="target-pill"><span class="target-icon">◎</span><span><b>Target role</b><strong id="role-label">Software Engineer</strong></span><button type="button" class="edit-target" id="edit-target" aria-label="Change target role">✎</button></div>
+          </section>
+
+          <section class="hero-card" aria-label="Overall preparation progress">
+            <div class="hero-copy">
+              <div class="hero-kicker"><span class="hero-live"></span> YOUR JOURNEY SO FAR</div>
+              <h2>Every session brings you<br />one step closer.</h2>
+              <p>You’re building the skills and confidence to show up at your best.</p>
+              <div class="hero-progress-label"><span>OVERALL PREPARATION</span><strong id="overall-progress-label">0%</strong></div>
+              <div class="progress-track"><span id="overall-progress-bar"></span></div>
+              <div class="hero-progress-meta"><span id="completed-summary">0 of 0 learning steps completed</span><span id="remaining-summary">Keep going</span></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="art-sun"></div><div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+              <div class="art-flag"><span>✦</span></div>
+              <div class="art-path"></div>
+              <div class="art-card"><span class="art-check">✓</span><span><b>Keep showing up</b><small>It’s working.</small></span></div>
+            </div>
+            <div class="hero-doodle" aria-hidden="true">✳</div>
+          </section>
+
+          <section class="metric-row" aria-label="Your preparation at a glance">
+            <article class="metric-card"><span class="metric-icon icon-tasks">☷</span><div><span class="metric-label">STUDY SESSIONS</span><strong id="metric-sessions">0</strong><small>planned in total</small></div></article>
+            <article class="metric-card"><span class="metric-icon icon-time">◷</span><div><span class="metric-label">TIME PLANNED</span><strong><span id="metric-hours">0</span><small class="metric-unit"> hrs</small></strong><small>across your sessions</small></div></article>
+            <article class="metric-card"><span class="metric-icon icon-done">✓</span><div><span class="metric-label">SESSIONS DONE</span><strong id="metric-done">0</strong><small>nice work, keep it up</small></div></article>
+            <article class="metric-card metric-quote"><span class="quote-mark">“</span><div><strong>Consistency beats cramming.</strong><small>One focused session at a time.</small></div><span class="quote-star">✦</span></article>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="content-card planner-card" aria-labelledby="planner-title">
+              <div class="card-header">
+                <div><div class="card-kicker">MAKE TODAY COUNT</div><h2 id="planner-title">Your study plan <span class="count-pill" id="today-count">0</span></h2></div>
+                <button class="plain-link" id="see-all-tasks" type="button">See all tasks <span>→</span></button>
+              </div>
+              <div class="task-filters" role="group" aria-label="Filter study tasks">
+                <button class="task-filter" type="button" data-task-filter="All">All</button>
+                <button class="task-filter active" type="button" data-task-filter="Today">Today <span id="today-tab-count">0</span></button>
+                <button class="task-filter" type="button" data-task-filter="Upcoming">Upcoming</button>
+                <button class="task-filter" type="button" data-task-filter="Completed">Completed</button>
+              </div>
+              <div class="task-list" id="task-list"></div>
+              <div class="task-empty" id="task-empty" hidden><span>✦</span><strong>Nothing on this list yet</strong><p>Add a study session and make it your next small win.</p><button class="plain-link" type="button" data-open-task>＋ Add a task</button></div>
+              <button class="add-inline" type="button" data-open-task><span>＋</span> Add a study session</button>
+            </section>
+
+            <section class="content-card roadmap-card" aria-labelledby="roadmap-title">
+              <div class="card-header">
+                <div><div class="card-kicker">BUILD YOUR FOUNDATION</div><h2 id="roadmap-title">Skill roadmap</h2></div>
+                <button class="round-arrow" id="open-roadmap" type="button" aria-label="View all roadmap tracks">↗</button>
+              </div>
+              <p class="roadmap-intro">A balanced prep plan for your first software role.</p>
+              <div class="roadmap-list" id="roadmap-list"></div>
+              <div class="roadmap-tip"><span>✧</span><p><strong>A gentle reminder</strong> You don’t have to do it all at once. Start with one track.</p></div>
+            </section>
+          </div>
+
+          <footer class="page-footer"><span>One day at a time. <b>One offer at a time.</b></span><span>PrepPath <i>·</i> Your next step, figured out</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="task-modal" hidden>
+      <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head"><div><div class="card-kicker">MAKE A LITTLE ROOM TO GROW</div><h2 id="modal-title">Plan a study session</h2><p>Choose one step you can take next.</p></div><button class="modal-close" type="button" aria-label="Close">×</button></div>
+        <form id="task-form">
+          <label class="form-field">What will you work on? <span>*</span><input name="title" maxlength="70" placeholder="e.g. Practice binary search problems" required /></label>
+          <div class="form-row">
+            <label class="form-field">Preparation track <span>*</span><select name="track" required><option>DSA</option><option>Core CS</option><option>Aptitude</option><option>Interview</option></select></label>
+            <label class="form-field">Study time<select name="duration"><option value="25">25 minutes</option><option value="45" selected>45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></label>
+          </div>
+          <label class="form-field">Plan for <select name="day"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="week">Later this week</option></select></label>
+          <div class="form-note"><span>✧</span> Pick something achievable. You can always plan the next step later.</div>
+          <div class="modal-actions"><button class="secondary-button cancel-modal" type="button">Not now</button><button class="primary-button" type="submit">Add to my plan <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
